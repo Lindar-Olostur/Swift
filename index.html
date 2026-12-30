@@ -306,15 +306,21 @@ h1.root { color: #d9b56c; }
 
 <h3>Инициализаторы</h3>
 
-<ul>
-<li><strong>Назначенный (designated)</strong>: основной, заполняет все свои свойства и вызывает <code>super.init</code>.</li>
-<li><strong>Удобный (convenience)</strong>: вызывает другой <code>init</code> того же класса через <code>self.init</code>.</li>
-<li><strong>По умолчанию (default)</strong>: <code>init()</code> создаётся сам, если у всех свойств есть значения и нет своих <code>init</code>.</li>
-<li><strong>Почленный (memberwise)</strong>: у структур создаётся сам; пропадает, если объявить свой <code>init</code> не в <code>extension</code>.</li>
-<li><strong>Обязательный (required)</strong>: должен быть в каждом подклассе, объявленный или унаследованный.</li>
-<li><strong>Переопределяющий (override)</strong>: заменяет назначенный <code>init</code> суперкласса.</li>
-<li><strong>Проваливающийся (failable)</strong> <code>init?</code>: может вернуть <code>nil</code>.</li>
-</ul>
+<table>
+<thead><tr><th>Элемент</th><th>Где</th><th>Цепочка вызовов</th><th>Главное</th></tr></thead>
+<tbody>
+<tr><td><strong>Назначенный</strong> (designated)</td><td>Класс</td><td>Подкласс: ✍ <code>self → super</code><br>Корневой класс: без <code>super</code></td><td>Основной путь инициализации; задаёт свойства своего класса</td></tr>
+<tr><td><strong>Удобный</strong> (convenience)</td><td>Класс</td><td>✍ <code>self → self.init</code><br>Дальше — назначенный init, затем <code>super</code> (если есть)</td><td>Делегирует инициализатору того же класса</td></tr>
+<tr><td><strong>По умолчанию</strong> (default)</td><td>Класс / структура</td><td>⚙ Swift создаёт <code>init()</code></td><td>Без аргументов; синтезируется при выполнении условий языка</td></tr>
+<tr><td><strong>Почленный</strong> (memberwise)</td><td>Структура</td><td>⚙ Swift создаёт init по свойствам</td><td>Параметры соответствуют хранимым свойствам</td></tr>
+<tr><th colspan="4">Модификаторы и особое поведение</th></tr>
+<tr><td><code>override</code></td><td>Подкласс</td><td>Как у переопределённого init</td><td>Объявляет переопределение init родителя; для назначенного init подкласса вручную вызывается <code>super.init(...)</code></td></tr>
+<tr><td><code>required</code></td><td>Класс</td><td>Как у назначенного или удобного init</td><td>Подкласс должен реализовать init либо унаследовать его</td></tr>
+<tr><td>Проваливающийся (<code>init?</code>)</td><td>Класс / структура</td><td>Как у назначенного или удобного init</td><td>Может завершиться неудачей и вернуть <code>nil</code></td></tr>
+</tbody>
+</table>
+
+<p>✍ — вызов пишет программист; ⚙ — инициализатор синтезирует Swift. Стрелка показывает делегирование. Удобный init вызывает <code>self.init</code>, а не <code>super.init</code> напрямую.</p>
 
 <pre><code class="language-swift">class User {
     let name: String
